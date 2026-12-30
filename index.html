@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScalablePngs — Free Client-Side Vector & Raster Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- ImageTracerJS for Raster (PNG/JPG) to Vector (SVG) conversion -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="icon">💠</span>
+            <h1>ScalablePngs</h1>
+        </div>
+        <p class="subtitle">100% Client-Side PNG/JPG ⇄ SVG Converter. Fast, private, and free.</p>
+    </header>
+
+    <main class="container">
+        <!-- Mode Switcher Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-mode="to-svg">PNG / JPG → SVG</button>
+            <button class="tab-btn" data-mode="from-svg">SVG → PNG / JPG</button>
+        </div>
+
+        <!-- Drag & Drop Upload Zone -->
+        <div id="drop-zone" class="drop-zone">
+            <input type="file" id="file-input" accept="image/png, image/jpeg" hidden>
+            <div class="drop-content">
+                <span class="upload-icon">📁</span>
+                <p id="drop-text">Drag & drop a <strong>PNG or JPG</strong> here, or <span class="browse-link">browse</span></p>
+                <small id="drop-hint">Best results with logos, icons, and flat illustrations</small>
+            </div>
+        </div>
+
+        <!-- Conversion Settings Panel -->
+        <div id="controls-panel" class="controls-panel hidden">
+            <!-- Settings for Raster to SVG -->
+            <div id="raster-to-svg-controls" class="control-group">
+                <div class="control-item">
+                    <label for="color-count">Color Palette Detail: <span id="color-val">16</span></label>
+                    <input type="range" id="color-count" min="2" max="64" value="16">
+                </div>
+                <div class="control-item">
+                    <label for="blur-radius">Smoothing (Blur): <span id="blur-val">0</span></label>
+                    <input type="range" id="blur-radius" min="0" max="5" value="0">
+                </div>
+            </div>
+
+            <!-- Settings for SVG to Raster -->
+            <div id="svg-to-raster-controls" class="control-group hidden">
+                <div class="control-item">
+                    <label for="output-format">Output Format:</label>
+                    <select id="output-format">
+                        <option value="image/png">PNG (Transparent Background)</option>
+                        <option value="image/jpeg">JPG (White Background)</option>
+                    </select>
+                </div>
+                <div class="control-item">
+                    <label for="scale-factor">Resolution Scale: <span id="scale-val">2x</span></label>
+                    <input type="range" id="scale-factor" min="1" max="8" value="2">
+                </div>
+            </div>
+
+            <button id="convert-btn" class="primary-btn">Convert Now</button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Processing your image locally...</p>
+        </div>
+
+        <!-- Preview & Download Section -->
+        <div id="result-panel" class="result-panel hidden">
+            <div class="preview-grid">
+                <div class="preview-box">
+                    <h3>Original</h3>
+                    <div id="original-preview" class="image-container"></div>
+                    <p id="original-meta" class="meta-text"></p>
+                </div>
+                <div class="preview-box">
+                    <h3>Converted Result</h3>
+                    <div id="output-preview" class="image-container"></div>
+                    <p id="output-meta" class="meta-text"></p>
+                </div>
+            </div>
+            <div class="action-bar">
+                <button id="download-btn" class="success-btn">Download File</button>
+                <button id="reset-btn" class="secondary-btn">Convert Another</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Powered by HTML5 Canvas & ImageTracerJS • Your images never leave your browser.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
