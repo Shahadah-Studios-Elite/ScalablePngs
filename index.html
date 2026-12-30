@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScalablePngs — Free Client-Side Vector & Raster Converter</title>
+    <title>ScalablePngs — Vector & Raster Converter</title>
     <link rel="stylesheet" href="style.css">
+ 
 <script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.min.js"></script>
 
 </head>
 <body>
     <header>
         <div class="logo">
-            <span class="icon">💠</span>
+            <span class="icon">💎</span>
             <h1>ScalablePngs</h1>
         </div>
-        <p class="subtitle">100% Client-Side PNG/JPG ⇄ SVG Converter. Fast, private, and free.</p>
+        <p class="subtitle">100% Client-Side PNG/JPG ⇄ SVG Converter • Live XML Inspector</p>
     </header>
 
     <main class="container">
@@ -28,7 +29,7 @@
         <div id="drop-zone" class="drop-zone">
             <input type="file" id="file-input" accept="image/png, image/jpeg" hidden>
             <div class="drop-content">
-                <span class="upload-icon">📁</span>
+                <span class="upload-icon">⚡</span>
                 <p id="drop-text">Drag & drop a <strong>PNG or JPG</strong> here, or <span class="browse-link">browse</span></p>
                 <small id="drop-hint">Best results with logos, icons, and flat illustrations</small>
             </div>
@@ -39,11 +40,11 @@
             <!-- Settings for Raster to SVG -->
             <div id="raster-to-svg-controls" class="control-group">
                 <div class="control-item">
-                    <label for="color-count">Color Palette Detail: <span id="color-val">16</span></label>
+                    <label for="color-count">Color Palette Detail: <span id="color-val" class="gold-text">16</span></label>
                     <input type="range" id="color-count" min="2" max="64" value="16">
                 </div>
                 <div class="control-item">
-                    <label for="blur-radius">Smoothing (Blur): <span id="blur-val">0</span></label>
+                    <label for="blur-radius">Smoothing (Blur): <span id="blur-val" class="gold-text">0</span></label>
                     <input type="range" id="blur-radius" min="0" max="5" value="0">
                 </div>
             </div>
@@ -58,18 +59,18 @@
                     </select>
                 </div>
                 <div class="control-item">
-                    <label for="scale-factor">Resolution Scale: <span id="scale-val">2x</span></label>
+                    <label for="scale-factor">Resolution Scale: <span id="scale-val" class="gold-text">2x</span></label>
                     <input type="range" id="scale-factor" min="1" max="8" value="2">
                 </div>
             </div>
 
-            <button id="convert-btn" class="primary-btn">Convert Now</button>
+            <button id="convert-btn" class="gold-btn">✨ Convert Now</button>
         </div>
 
         <!-- Loading Spinner -->
         <div id="loader" class="loader hidden">
             <div class="spinner"></div>
-            <p>Processing your image locally...</p>
+            <p class="neon-text">Tracing vectors & compiling XML...</p>
         </div>
 
         <!-- Preview & Download Section -->
@@ -86,15 +87,25 @@
                     <p id="output-meta" class="meta-text"></p>
                 </div>
             </div>
+
+            <!-- Live SVG XML Viewer -->
+            <div id="xml-viewer-panel" class="xml-panel hidden">
+                <div class="xml-header">
+                    <span class="xml-badge">&lt;/&gt; SVG XML Markup</span>
+                    <button id="copy-xml-btn" class="neon-outline-btn">Copy XML</button>
+                </div>
+                <textarea id="svg-xml-output" readonly spellcheck="false"></textarea>
+            </div>
+
             <div class="action-bar">
-                <button id="download-btn" class="success-btn">Download File</button>
-                <button id="reset-btn" class="secondary-btn">Convert Another</button>
+                <button id="download-btn" class="emerald-btn">⬇ Download File</button>
+                <button id="reset-btn" class="ruby-btn">✖ Reset / New File</button>
             </div>
         </div>
     </main>
 
     <footer>
-        <p>Powered by HTML5 Canvas & ImageTracerJS • Your images never leave your browser.</p>
+        <p>Powered by HTML5 Canvas & ImageTracerJS • 100% Local & Private</p>
     </footer>
 
     <script src="script.js"></script>
